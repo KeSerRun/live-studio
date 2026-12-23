@@ -18,6 +18,6 @@ if (!(Test-Path $icon)) {
 }
 
 $out = Join-Path $root 'live-studio.exe'
-& $csc /nologo /target:winexe /codepage:65001 /optimize+ "/win32icon:$icon" "/out:$out" (Join-Path $root 'launcher\Launcher.cs')
+& $csc /nologo /target:winexe /codepage:65001 /optimize+ /r:System.Windows.Forms.dll /r:System.Drawing.dll "/win32icon:$icon" "/out:$out" (Join-Path $root 'launcher\Launcher.cs')
 if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 Write-Host "Built launcher: $out"
