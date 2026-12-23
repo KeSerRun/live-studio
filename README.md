@@ -64,7 +64,11 @@ npm start            # 启动桌面端
 npm run server       # 仅启动本地服务（浏览器主播模式）
 npm run icon         # 重新生成图标：assets/icon.ico + public/icon.png
 npm run launcher     # 重新编译启动器 live-studio.exe（使用系统自带 .NET Framework csc）
+npm run pack         # electron-builder 生成解包目录 release/win-unpacked（用于自测）
+npm run dist         # electron-builder 生成 NSIS 安装包 + 便携版到 release/
 ```
+
+> 打包产物面向普通用户（无需 Node.js）：`release/LiveStudio-Setup-1.0.0.exe`（安装版）和 `release/LiveStudio-Portable-1.0.0.exe`（便携版）。
 
 - 图标由 `scripts/make-icon.js` 用纯 Node 生成（蓝紫渐变圆角方块 + 白色播放三角，多尺寸 ICO）
 - 启动器源码在 `launcher/Launcher.cs`，编译产物为根目录 `live-studio.exe`

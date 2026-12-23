@@ -1,6 +1,9 @@
 # Dependencies
 node_modules/
 
+# Build output
+release/
+
 # Logs
 *.log
 npm-debug.log*

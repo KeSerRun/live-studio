@@ -1,0 +1,37 @@
+appId: com.livestudio.app
+productName: Live Studio
+copyright: Copyright © 2026 Live Studio
+
+directories:
+  output: release
+
+files:
+  - main.js
+  - preload.js
+  - package.json
+  - server/**/*
+  - public/**/*
+  - assets/**/*
+
+asar: true
+asarUnpack:
+  - assets/icon.ico
+
+win:
+  icon: assets/icon.ico
+  target:
+    - target: nsis
+      arch: [x64]
+    - target: portable
+      arch: [x64]
+
+nsis:
+  oneClick: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: Live Studio
+  artifactName: LiveStudio-Setup-${version}.${ext}
+
+portable:
+  artifactName: LiveStudio-Portable-${version}.${ext}

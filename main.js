@@ -3,12 +3,15 @@ const path = require('path');
 const { createLiveServer } = require('./server/server');
 
 app.commandLine.appendSwitch('autoplay-policy', 'no-user-gesture-required');
+app.setAppUserModelId('com.livestudio.app');
 
 let mainWindow = null;
 let liveServer = null;
 let selectedSourceId = null;
 
-const APP_ICON = path.join(__dirname, 'assets', 'icon.ico');
+const APP_ICON = app.isPackaged
+  ? path.join(process.resourcesPath, 'app.asar.unpacked', 'assets', 'icon.ico')
+  : path.join(__dirname, 'assets', 'icon.ico');
 
 function createViewerWindow(url) {
   const viewerWindow = new BrowserWindow({
