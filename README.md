@@ -116,6 +116,39 @@ live-studio/
    └─ styles.css         界面样式
 ```
 
+## 代码签名
+
+`electron-builder.yml` 已配置好自动签名（SHA-256 + RFC3161 时间戳），打包时只需提供代码签名证书，程序 exe、卸载器、安装包和便携版都会自动签名。
+
+**方式一：PFX 证书（环境变量，推荐）**
+
+```powershell
+$env:CSC_LINK = "C:\path\to\cert.pfx"      # 或 base64 编码的 pfx 内容
+$env:CSC_KEY_PASSWORD = "your-password"
+npm run dist
+```
+
+GitHub Actions 里把 `CSC_LINK`、`CSC_KEY_PASSWORD` 存到 Secrets，在构建步骤注入同名环境变量即可。
+
+**方式二：证书已安装在 Windows 证书存储（UKey / 云 HSM）**
+
+在 `electron-builder.yml` 的 `win.signtoolOptions` 下加证书指纹：
+
+```yaml
+signtoolOptions:
+  certificateSha1: "<证书 SHA1 指纹>"
+```
+
+（`signtoolOptions.sign` 也可指向自定义签名脚本，接入云签名服务商 CLI。）
+
+打包后验证签名：
+
+```powershell
+Get-AuthenticodeSignature "release\LiveStudio-Setup-1.0.0.exe" | Format-List Status, SignerCertificate
+```
+
+未配置证书时 electron-builder 会自动跳过签名，用户首次运行可能出现 SmartScreen「未知发布者」提示。
+
 ## 许可
 
 [MIT License](LICENSE)

@@ -19,6 +19,10 @@ asarUnpack:
 
 win:
   icon: assets/icon.ico
+  signtoolOptions:
+    signingHashAlgorithms:
+      - sha256
+    rfc3161TimeStampServer: http://timestamp.digicert.com
   target:
     - target: nsis
       arch: [x64]
