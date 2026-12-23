@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Live Studio 直播间</title>
+  <link rel="icon" type="image/png" href="/icon.png" />
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('ls-theme');
+        if (t !== 'light' && t !== 'dark') {
+          t = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        }
+        document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {
+        document.documentElement.setAttribute('data-theme', 'dark');
+      }
+    })();
+  </script>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="watch-page">
+    <header class="watch-top">
+      <div class="brand">
+        <img class="brand-mark" src="/icon.png" alt="" width="34" height="34" />
+        <div class="brand-text">
+          <strong>Live Studio</strong>
+        </div>
+      </div>
+      <div class="watch-top-right">
+        <div class="watch-room">
+          <span>直播间</span>
+          <input id="roomInput" class="room-input" maxlength="24" placeholder="输入直播间号" title="输入直播间号后按回车切换" autocomplete="off" spellcheck="false" />
+        </div>
+        <button class="icon-btn" id="btnTheme" type="button" title="切换明暗主题" aria-label="切换明暗主题">
+          <svg class="theme-sun" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.5 1.5M17.2 17.2l1.5 1.5M18.7 5.3l-1.5 1.5M6.8 17.2l-1.5 1.5" />
+          </svg>
+          <svg class="theme-moon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11Z" />
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <main class="watch-main">
+      <div class="player-wrap">
+        <video id="remoteVideo" autoplay playsinline></video>
+        <div class="player-overlay" id="overlay">
+          <div class="ring" id="spinner"></div>
+          <div class="msg" id="overlayMsg">正在连接直播间…</div>
+          <div class="sub" id="overlaySub"></div>
+          <button class="play-btn hidden" id="btnPlay" type="button">点击播放</button>
+        </div>
+      </div>
+
+      <div class="player-bar">
+        <div class="live-dot" id="liveDot"><i></i><span id="liveText">连接中</span><span class="buffer-info hidden" id="bufferInfo"></span></div>
+        <div class="watch-actions">
+          <label class="volume-control" title="音量" aria-label="音量">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5H4Z" />
+              <path d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.6 7.6 0 0 1 0 11" />
+            </svg>
+            <input type="range" id="watchVolume" class="range" min="0" max="100" value="100" />
+          </label>
+          <button class="btn btn-sm" id="btnFullscreen" type="button">全屏</button>
+        </div>
+      </div>
+
+      <div class="voice-bar">
+        <div class="voice-info">
+          <span class="voice-label">语音频道</span>
+          <span class="voice-members" id="voiceMembers">未加入</span>
+        </div>
+        <div class="voice-actions">
+          <label class="volume-control" title="语音麦克风音量" aria-label="语音麦克风音量">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="9" y="3" width="6" height="11" rx="3" />
+              <path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3M8.5 21h7" />
+            </svg>
+            <input type="range" id="micVolume" class="range" min="0" max="100" value="100" disabled />
+          </label>
+          <button class="btn btn-sm" id="btnVoiceJoin" type="button">加入</button>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="/voice.js"></script>
+  <script src="/viewer.js"></script>
+</body>
+</html>
